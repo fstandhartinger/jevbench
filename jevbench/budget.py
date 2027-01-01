@@ -11,6 +11,7 @@ else:
 def _locked(f,shared=False):
  if os.name == 'nt':
   # Windows has no shared byte-range locks; serializing readers preserves safety.
+  # If the lock cannot be acquired, msvcrt.LK_LOCK retries ~10 times (~10s) and raises OSError (not BudgetExceeded).
   f.seek(0);msvcrt.locking(f.fileno(),msvcrt.LK_LOCK,1)
   try:yield
   finally:

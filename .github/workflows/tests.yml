@@ -37,3 +37,18 @@ jobs:
           cd /tmp
           /tmp/wheel-venv/bin/jevbench --help
           /tmp/wheel-venv/bin/python -c "import jevbench.adapters, jevbench.cli"
+
+  pytest-windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: python -m pip install -e . pytest
+      - name: Test
+        run: python -m pytest -q
